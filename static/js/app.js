@@ -27,3 +27,19 @@ document.addEventListener('click', async (event) => {
   if (data.success) window.location.reload();
   else alert(data.error || `Erro ${response.status}`);
 });
+
+// Action menus ([popover][data-menu]) open under the button that toggles them, or above when there's no room.
+// 'toggle' doesn't bubble, so listen in the capture phase.
+document.addEventListener('toggle', (event) => {
+  const menu = event.target;
+  if (event.newState !== 'open' || !menu.matches('[data-menu]')) return;
+  const rect = document.querySelector(`[popovertarget="${menu.id}"]`).getBoundingClientRect();
+  const fitsBelow = rect.bottom + menu.offsetHeight + 8 < window.innerHeight;
+  menu.style.top = `${fitsBelow ? rect.bottom + 4 : rect.top - menu.offsetHeight - 4}px`;
+  menu.style.left = `${Math.max(8, rect.right - menu.offsetWidth)}px`;
+}, true);
+
+// A fixed menu would detach from its button on scroll, so close it instead.
+document.addEventListener('scroll', () => {
+  document.querySelector('[data-menu]:popover-open')?.hidePopover();
+}, { capture: true, passive: true });
