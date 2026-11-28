@@ -24,24 +24,24 @@
       </div>
       <div id="recent-menu-{{ item.pk }}" popover data-menu
            class="fixed inset-auto m-0 min-w-[180px] p-1 rounded-lg bg-zinc-800 border border-zinc-600 shadow-xl text-sm text-white">
-        <button type="button" data-action="use" class="w-full flex items-center gap-3 px-3 py-2 rounded-md hover:bg-zinc-700">
+        <button type="button" data-action="use" class="w-full min-h-12 flex items-center gap-3 px-3 rounded-md hover:bg-zinc-700">
           <i class="fas fa-copy w-4 text-blue-400"></i>{% trans "Use" %}
         </button>
         {% if expense_actions %}
           {% if item.category_id %}
           {% url_returning 'expense_list_page' category_id=item.category_id as category_href %}
-          <a href="{{ category_href }}" class="w-full flex items-center gap-3 px-3 py-2 rounded-md hover:bg-zinc-700">
+          <a href="{{ category_href }}" class="w-full min-h-12 flex items-center gap-3 px-3 rounded-md hover:bg-zinc-700">
             <i class="fas fa-eye w-4 text-gray-400"></i>{% trans "View details" %}
           </a>
           {% endif %}
-          <a href="{% url 'expense_update' item.pk %}" class="w-full flex items-center gap-3 px-3 py-2 rounded-md hover:bg-zinc-700">
+          <a href="{% url 'expense_update' item.pk %}" class="w-full min-h-12 flex items-center gap-3 px-3 rounded-md hover:bg-zinc-700">
             <i class="fas fa-edit w-4 text-yellow-500"></i>{% trans "Edit" %}
           </a>
         {% endif %}
         <div class="my-1 border-t border-zinc-600"></div>
         <button type="button" data-action="delete" data-url="{% url delete_url_name item.pk %}"
                 data-confirm="{{ confirm_message }} &quot;{{ item.description }}&quot;?"
-                class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-red-400 hover:bg-red-900/40">
+                class="w-full min-h-12 flex items-center gap-3 px-3 rounded-md text-red-400 hover:bg-red-900/40">
           <i class="fas fa-trash w-4"></i>{% trans "Delete" %}
         </button>
       </div>

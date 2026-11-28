@@ -43,3 +43,13 @@ class ExpenseListMenuUITest(UITestCase):
         self.page.click('main form button[type=submit]')
         self.page.wait_for_url(self.url(self.list_path))
         expect(self.page.locator('#list-count')).to_have_text('2')
+
+    def test_recent_expenses_menu_options_are_big_enough_to_touch(self):
+        self.page.goto(self.url('/register/expense'))
+        self.page.get_by_label('Ações', exact=True).scroll_into_view_if_needed()
+        self.page.wait_for_timeout(200)  # the menu closes on scroll
+        self.page.get_by_label('Ações', exact=True).click()
+        options = self.menu.locator('a, button')
+        expect(options).to_have_count(4)
+        for option in options.all():
+            self.assertGreaterEqual(option.bounding_box()['height'], 44)
