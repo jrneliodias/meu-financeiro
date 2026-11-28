@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from registers.models import Category, Expense, Installment, PaymentMethod
+from registers.models import Category, Expense, Installment, PaymentMethod, RecurringExpense
 from utils.tests.clock import today_is
 
 
@@ -70,4 +70,50 @@ class ExpensePrefillTest(TestCase):
 
         page = self.client.get(list_url, {'category_id': self.category.pk})
         self.assertContains(page, f'{self.url}?copy={self.expense.pk}&amp;next=')
+        self.assertNotContains(page, 'id="list-new"')
+
+    def post_data(self, **extra):
+        return {'description': 'Uber', 'amount': '5', 'date': '2026-11-27', 'installments': 1,
+                'category': self.category.pk, 'payment_method': self.pix.pk, **extra}
+
+    def test_saving_a_copy_of_a_recurring_expense_creates_a_single_one_and_keeps_the_original(self):
+        recurring = RecurringExpense.start_from(self.expense)
+        self.expense.reccurring_expense = recurring
+        self.expense.save()
+        self.assertFalse(self.initial(copy=self.expense.pk)['is_recurring'])
+
+        self.client.post(f'{self.url}?copy={self.expense.pk}', self.post_data())
+
+        new = Expense.objects.exclude(pk=self.expense.pk).get()
+        self.assertEqual((new.reccurring_expense, new.installment_plan, new.amount), (None, None, Decimal('5')))
+        self.assertEqual(RecurringExpense.objects.count(), 1)
+        self.expense.refresh_from_db()
+        self.assertEqual((self.expense.amount, self.expense.date, self.expense.reccurring_expense),
+                         (Decimal('20.43'), date(2026, 11, 26), recurring))
+
+    def test_copy_keeps_a_number_that_the_user_typed(self):
+        self.expense.description = 'Aula - 1/2'
+        self.expense.save()
+        self.assertEqual(self.initial(copy=self.expense.pk)['description'], 'Aula - 1/2')
+
+    def test_copy_with_date_takes_that_date(self):
+        values = self.initial(copy=self.expense.pk, date='2026-11-20')
+        self.assertEqual((values['description'], values['date']), ('Uber', date(2026, 11, 20)))
+
+    def test_missing_expense_is_404_and_non_numeric_copy_is_ignored(self):
+        self.assertEqual(self.client.get(self.url, {'copy': 999999}).status_code, 404)
+        self.assertIsNone(self.initial(copy='abc')['description'])
+
+    def test_invalid_submit_keeps_next(self):
+        back = '/despesas/lista/?date=2026-11-26'
+        response = self.client.post(self.url, self.post_data(amount='', next=back))
+        self.assertContains(response, f'name="next" value="{back}"')
+
+    def test_installments_list_has_copy_link_without_date(self):
+        Installment.create_plan(
+            self.user, description='TV', total_amount=Decimal('300'), total_installments=3,
+            start_date=date(2026, 11, 26), category=self.category, payment_method=self.pix)
+        page = self.client.get(reverse('expense_list_page'), {'installments': 1, 'month': 11, 'year': 2026})
+        self.assertContains(page, '?copy=')
+        self.assertNotContains(page, '&amp;date=')
         self.assertNotContains(page, 'id="list-new"')
