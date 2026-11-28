@@ -69,5 +69,6 @@ def expense_list_page(request):
         'count': len(expenses),
         'recurring_total': sum((e.amount for e in expenses if e.reccurring_expense_id), 0),
         'installment_total': sum((e.amount for e in expenses if e.installment_plan_id), 0),
+        'day': request.GET.get('date', ''),  # validated above when it is the filter
         'back_url': safe_return_url(request, 'back'),
     })
