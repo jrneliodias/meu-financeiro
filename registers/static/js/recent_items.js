@@ -19,10 +19,22 @@ document.querySelectorAll('[data-recent-items]').forEach((list) => {
     }
 
     if (button.dataset.action === 'delete' && confirm(button.dataset.confirm)) {
-      const response = await App.post(button.dataset.url);
-      const data = await response.json().catch(() => ({}));
-      if (data.success) item.remove();
-      else alert(data.error || list.dataset.deleteError);
+      const waiting = (on) => {
+        item.toggleAttribute('aria-busy', on);
+        item.classList.toggle('animate-pulse', on);
+        item.classList.toggle('pointer-events-none', on);
+      };
+      waiting(true);
+      try {
+        const response = await App.post(button.dataset.url);
+        const data = await response.json().catch(() => ({}));
+        if (data.success) item.remove();
+        else alert(data.error || list.dataset.deleteError);
+      } catch (error) {
+        alert(App.networkError());
+      } finally {
+        waiting(false);
+      }
     }
   });
 });

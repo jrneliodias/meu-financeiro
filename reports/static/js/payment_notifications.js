@@ -10,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     async function refresh() {
         const request = ++latestRequest;
         content.setAttribute('aria-busy', 'true');
+        // Nothing to show yet (or only a failure): a skeleton. A list already there stays until replaced.
+        if (!content.childElementCount || content.querySelector('[data-load-error]')) {
+            content.innerHTML = `<p class="sr-only">Carregando pagamentos…</p>${App.skeletonRows(3)}`;
+        }
         try {
             const response = await fetch(toggle.dataset.url, {
                 headers: {'X-Requested-With': 'XMLHttpRequest'}, cache: 'no-store',
@@ -26,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (request !== latestRequest) return;
             content.replaceChildren();
             const message = document.createElement('p');
+            message.dataset.loadError = '';
             message.textContent = 'Não foi possível carregar os pagamentos.';
             const retry = document.createElement('button');
             retry.type = 'button';
@@ -40,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toggle.addEventListener('click', () => {
         dialog.showModal();
-        if (!content.childElementCount) content.textContent = 'Carregando pagamentos…';
         refresh();
     });
     content.addEventListener('click', event => {

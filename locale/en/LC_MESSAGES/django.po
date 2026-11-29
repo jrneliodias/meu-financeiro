@@ -1748,3 +1748,30 @@ msgstr ""
 
 #~ msgid "Installment Plan"
 #~ msgstr "Installment Plan"
+
+msgid "No internet connection. Check your network and try again."
+msgstr "No internet connection. Check your network and try again."
+
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Could not reach the server. Check your connection and try again."
+
+msgid "This is taking longer than usual."
+msgstr "This is taking longer than usual."
+
+msgid "Before sending again, check whether it was already saved."
+msgstr "Before sending again, check whether it was already saved."
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Try again"
+msgstr "Try again"
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Chart unavailable. Reload the page to try again."
+msgstr "Chart unavailable. Reload the page to try again."
+
+msgid "Could not search. Try again."
+msgstr "Could not search. Try again."

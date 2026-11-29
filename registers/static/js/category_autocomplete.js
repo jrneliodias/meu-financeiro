@@ -153,7 +153,11 @@ const CategoryAutocomplete = {
         var self = this;
         var done = function () { if (moveFocus) self.focusNextField(); };
         if (li.dataset.action === 'create') {
-            this.createCategory(li.dataset.name).then(done);
+            if (li.hasAttribute('aria-busy')) return;
+            App.busy(li, true, false);
+            this.createCategory(li.dataset.name)
+                .then(function () { App.busy(li, false, false); })
+                .then(done);
         } else {
             this.selectCategory(li.dataset.id, li.dataset.name);
             done();
@@ -189,16 +193,32 @@ const CategoryAutocomplete = {
         var self = this;
         var request = ++this.latestRequest;
 
+        var dropdown = this.elements.dropdown;
+        // Skeleton only when there are no options to keep on screen while searching.
+        if (dropdown.classList.contains('hidden') || !this.options().length) {
+            dropdown.innerHTML = App.skeletonRows(3, 'li');
+            dropdown.classList.remove('hidden');
+        }
+
         return fetch(this.elements.wrapper.dataset.searchUrl + '?q=' + encodeURIComponent(searchTerm) +
             '&type=' + this.categoryType)
-            .then(function (response) { return response.json(); })
+            .then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                return response.json();
+            })
             .then(function (data) {
                 if (request !== self.latestRequest) return false; // a newer search is in flight
                 self.renderDropdown(data.categories, searchTerm);
                 return true;
             })
             .catch(function () {
-                self.closeDropdown();
+                if (request !== self.latestRequest) return false;
+                var li = document.createElement('li');
+                li.className = 'px-3 py-2 text-sm text-red-400';
+                li.setAttribute('role', 'alert');
+                li.textContent = self.elements.wrapper.dataset.errorLabel;
+                dropdown.replaceChildren(li);
+                return false;
             });
     },
 

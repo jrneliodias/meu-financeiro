@@ -15,17 +15,17 @@
   }));
 
   ok.addEventListener('click', async () => {
-    ok.disabled = true;
+    App.busy(ok, true);
     try {
       const response = await App.post(pending.dataset.url);
       const data = await response.json();
       if (!data.success) throw new Error(data.error || 'Falha ao excluir');
-      window.location.reload();
+      App.loading.reload();
     } catch (e) {
-      error.textContent = e.message;
+      error.textContent = e instanceof TypeError ? App.networkError() : e.message;
       error.hidden = false;
     } finally {
-      ok.disabled = false;
+      App.busy(ok, false);
     }
   });
 

@@ -41,7 +41,7 @@
           <span class="font-semibold text-white">{{ expenses|length }}</span> {% trans "expenses" %} —
           {% trans "Total:" %} <span class="font-semibold text-white">{{ total|format_brl }}</span>
         </p>
-        <a href="?month={{ selected_month }}&year={{ selected_year }}&decimal_sep={{ decimal_sep }}&download=1"
+        <a href="?month={{ selected_month }}&year={{ selected_year }}&decimal_sep={{ decimal_sep }}&download=1" data-no-loading
            class="px-4 py-2 bg-green-700 hover:bg-green-600 rounded-lg text-sm font-semibold w-fit">
           <i class="fa-solid fa-download mr-1"></i> {% trans "Download CSV" %}
         </a>

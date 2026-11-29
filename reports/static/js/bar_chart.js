@@ -1,5 +1,11 @@
 // Draws every <canvas data-bar-chart="<json_script id>"> as a horizontal bar chart (Resumo tab).
 document.querySelectorAll('canvas[data-bar-chart]').forEach((canvas) => {
+  canvas.parentElement.querySelector('[data-loading]').hidden = true;
+  // The chart libraries come from a CDN.
+  if (!window.Chart || !window.ChartDataLabels) {
+    canvas.parentElement.querySelector('[data-chart-error]').hidden = false;
+    return;
+  }
   const data = JSON.parse(document.getElementById(canvas.dataset.barChart).textContent);
   const palette = canvas.dataset.palette.split(' ');
   const isMobile = window.matchMedia('(max-width: 767px)').matches;

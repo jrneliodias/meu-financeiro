@@ -1812,9 +1812,6 @@ msgstr "Mês e ano inválidos"
 #~ msgid "Number of Expenses"
 #~ msgstr "Número de Despesas"
 
-#~ msgid "Close"
-#~ msgstr "Fechar"
-
 #~ msgid "Refresh list"
 #~ msgstr "Atualizar lista"
 
@@ -1964,9 +1961,6 @@ msgstr "Mês e ano inválidos"
 
 #, fuzzy
 #~| msgid "Loading details..."
-#~ msgid "Loading..."
-#~ msgstr "Carregando detalhes..."
-
 #~ msgid "No installment expenses found for this period."
 #~ msgstr "Nenhuma despesa de parcela encontrada para este período."
 
@@ -2266,3 +2260,30 @@ msgstr "Mês e ano inválidos"
 #, python-format
 #~ msgid "Fixed %(fixed)s + Inst. %(installments)s + Est. %(estimated)s"
 #~ msgstr "Fixo %(fixed)s + Parc. %(installments)s + Est. %(estimated)s"
+
+msgid "No internet connection. Check your network and try again."
+msgstr "Sem conexão com a internet. Verifique a rede e tente de novo."
+
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Não foi possível falar com o servidor. Verifique a conexão e tente de novo."
+
+msgid "This is taking longer than usual."
+msgstr "Está demorando mais que o normal."
+
+msgid "Before sending again, check whether it was already saved."
+msgstr "Antes de enviar de novo, confira se já foi salvo."
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Try again"
+msgstr "Tentar de novo"
+
+msgid "Loading..."
+msgstr "Carregando..."
+
+msgid "Chart unavailable. Reload the page to try again."
+msgstr "Gráfico indisponível. Recarregue a página para tentar de novo."
+
+msgid "Could not search. Try again."
+msgstr "Não foi possível buscar. Tente de novo."

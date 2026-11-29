@@ -33,6 +33,12 @@
   const white = { color: 'white', font: { size: 11 } };
   const grid = { color: 'rgba(255, 255, 255, 0.1)' };
 
+  if (!window.Chart) { // from a CDN
+    loading.hidden = true;
+    root.querySelector('[data-chart-error]').hidden = false;
+    return;
+  }
+
   const chart = new Chart(root.querySelector('canvas'), {
     type: type.value,
     data: { labels: [], datasets: [] },
@@ -45,7 +51,7 @@
         const query = new URLSearchParams({
           date: data.labels[elements[0].index], back: location.pathname + location.search,
         });
-        location.href = `${root.dataset.dayUrl}?${query}`;
+        App.loading.go(`${root.dataset.dayUrl}?${query}`);
       },
       plugins: {
         legend: { position: 'top', labels: { color: 'white', font: { size: 12 }, usePointStyle: true, padding: 20 } },
@@ -98,6 +104,7 @@
       .finally(() => { loading.hidden = true; });
   }
 
+  root.querySelector('[data-retry]').addEventListener('click', load);
   period.addEventListener('change', load);
   category.addEventListener('change', load);
   [type, scale, outlierMode].forEach((select) => select.addEventListener('change', draw));
@@ -105,6 +112,8 @@
   // Phones start on the shortest period. Back/forward navigation can also restore other choices
   // into the selects; anything but the shipped series is fetched instead of drawn twice.
   if (matchMedia('(max-width: 767px)').matches) period.value = period.options[0].value;
-  if (period.selectedOptions[0].defaultSelected && !category.value) draw();
-  else load();
+  if (period.selectedOptions[0].defaultSelected && !category.value) {
+    draw();
+    loading.hidden = true;
+  } else load();
 })();

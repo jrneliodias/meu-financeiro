@@ -6,7 +6,7 @@
   <input name="next" type="hidden" value="{{ request.get_full_path }}">
   <i class="fa-solid fa-language text-sm lg:text-xs"></i>
   <label for="{{ select_id }}" class="sr-only">{% trans "Language" %}</label>
-  <select id="{{ select_id }}" name="language" onchange="this.form.submit()" class="{{ select_class }}">
+  <select id="{{ select_id }}" name="language" onchange="this.form.requestSubmit()" class="{{ select_class }}">
     {% for code, name in LANGUAGES %}
     <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{% if compact %}{{ code|slice:":2"|upper }}{% else %}{{ name }}{% endif %}</option>
     {% endfor %}

@@ -16,7 +16,7 @@
       <label class="block text-xs text-gray-400 mb-1">{% trans "Month" %}</label>
       <select name="month"
               class="bg-zinc-700 border border-zinc-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5"
-              onchange="this.form.submit()">
+              onchange="this.form.requestSubmit()">
         {% month_choices as months %}{% for number, name in months %}<option value="{{ number }}" {% if number == selected_month %}selected{% endif %}>{{ name }}</option>{% endfor %}
       </select>
     </div>
@@ -24,7 +24,7 @@
       <label class="block text-xs text-gray-400 mb-1">{% trans "Year" %}</label>
       <input type="number" name="year" value="{{ selected_year }}" {% year_bounds %}
              class="bg-zinc-700 border border-zinc-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5 w-24"
-             onchange="this.form.submit()">
+             onchange="this.form.requestSubmit()">
     </div>
   </form>
 

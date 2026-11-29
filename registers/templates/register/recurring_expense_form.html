@@ -63,7 +63,7 @@
                     return el.value !== el.defaultValue;
                 });
             }
-            function send(value) { flag.value = value; dialog.close(); form.submit(); }
+            function send(value) { flag.value = value; dialog.close(); form.requestSubmit(); }
             form.addEventListener('submit', function (e) {
                 if (form.dataset.hasMonthExpense === 'true' && flag.value === '0' && changed()) {
                     e.preventDefault();

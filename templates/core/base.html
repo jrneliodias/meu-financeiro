@@ -10,6 +10,7 @@
   <link href="{% static 'css/dialog.css' %}" rel="stylesheet" />
   <link href="{% static 'css/payments.css' %}" rel="stylesheet" />
   <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/loading.js' %}"></script>
   <script>try{if(localStorage.getItem('sidebarCollapsed')==='1')document.documentElement.classList.add('sb-collapsed')}catch(e){}</script>
   <style>
     @media (min-width:1024px){
@@ -62,6 +63,7 @@
     {% block content %} {% endblock content %}
   </main>
 {% include 'reports/components/payment_notifications_dialog.html' %}
+{% include 'core/loading.html' %}
 <script>
   (() => {
     const sidebar = document.getElementById('sidebar');
