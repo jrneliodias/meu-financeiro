@@ -44,6 +44,7 @@ Dependency direction: `utils` ← `registers.models` ← everything else. `regis
 - Site chrome lives at project level: `templates/core/base.html` (sidebar via `{% sidebar_nav %}` from `utils/templatetags/navigation.py`, flash messages in `core/messages.html`, the bell once per page — dashboard tabs move it to the header via the `sidebar_bell` block), `templates/auth/login.html`, and `static/` (`js/app.js`, `js/tailwind_config.js`, `css/typography.css`).
 - Money is formatted on the server with `{{ value|format_brl }}` (`{% load formatting %}`, backed by `utils/money.py`); month names come from `{% month_choices %}` (Django's translated `MONTHS`). Services return numbers, never formatted strings.
 - Strings JS shows come from the template (`data-*` rendered with `{% trans %}`); there is no JS translation catalog.
+- Loading feedback is automatic for links and forms (`static/js/loading.js` + `templates/core/loading.html`): submit from JS with `form.requestSubmit()` (never `form.submit()`), navigate with `App.loading.go/reload`, mark download links `data-no-loading`. In-page fetches show `App.skeletonRows(n)` / `App.busy(button, on)` and say when they fail.
 - Data for JS goes through `json_script` or `data-*` attributes; endpoints are rendered with `{% url %}`, never hard-coded in JS.
 - `static/js/app.js` (every page): `App.brl`, `App.post` (CSRF), `<form data-confirm>` and `<button data-post-url [data-confirm]>` (POST, reload on success). Page scripts live next to their app (`reports/static/js/`, `registers/static/js/`).
 

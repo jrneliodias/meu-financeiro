@@ -1,6 +1,7 @@
 {% load i18n %}
 <div class="relative" id="category-autocomplete-wrapper" data-category-type="{{ category_type|default:'expense' }}"
-     data-search-url="{% url 'category_search_ajax' %}" data-create-url="{% url 'category_create_ajax' %}">
+     data-search-url="{% url 'category_search_ajax' %}" data-create-url="{% url 'category_create_ajax' %}"
+     data-error-label="{% trans 'Could not search. Try again.' %}">
     <input type="text"
            id="category-search-input"
            placeholder="{% trans 'Search or create category...' %}"

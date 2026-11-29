@@ -9,7 +9,7 @@
     <select name="month"
             id="month"
             class="flex-1 sm:flex-none min-w-[100px] md:min-w-[150px] px-2 md:px-3 bg-transparent py-2 text-sm md:text-base border border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 *:bg-zinc-900"
-            onchange="this.form.submit()">
+            onchange="this.form.requestSubmit()">
       {% month_choices as months %}{% for month_num, month_name in months %}
         <option value="{{ month_num }}"
                 {% if selected_month == month_num %}selected{% endif %}>{{ month_name }}</option>
@@ -18,7 +18,7 @@
     <select name="year"
             id="year"
             class="flex-1 sm:flex-none px-2 md:px-3 bg-transparent py-2 text-sm md:text-base border border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 *:bg-zinc-900"
-            onchange="this.form.submit()">
+            onchange="this.form.requestSubmit()">
       {% for year in distinct_years %}
         <option value="{{ year }}"
                 {% if selected_year == year %}selected{% endif %}>{{ year }}</option>

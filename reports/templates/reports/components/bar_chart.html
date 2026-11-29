@@ -4,6 +4,7 @@
   <div class="relative h-[65vh] min-h-[360px] lg:h-auto lg:min-h-0 lg:flex-1 mt-2 p-3 px-0 w-full">
     <canvas id="{{ chart_id }}" class="w-full" data-bar-chart="{{ chart_id }}-data"
             data-palette="{{ palette }}" {% if legend %}data-legend{% endif %}></canvas>
+    {% include "reports/components/chart_skeleton.html" %}
   </div>
   {% with data_id=chart_id|add:"-data" %}{{ data|json_script:data_id }}{% endwith %}
 </div>

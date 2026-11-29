@@ -22,10 +22,19 @@ document.addEventListener('submit', (event) => {
 document.addEventListener('click', async (event) => {
   const button = event.target.closest('[data-post-url]');
   if (!button || (button.dataset.confirm && !confirm(button.dataset.confirm))) return;
-  const response = await App.post(button.dataset.postUrl);
+  App.busy(button, true);
+  let response;
+  try {
+    response = await App.post(button.dataset.postUrl);
+  } catch (error) {
+    App.busy(button, false);
+    alert(App.networkError());
+    return;
+  }
   const data = await response.json().catch(() => ({}));
-  if (data.success) window.location.reload();
-  else alert(data.error || `Erro ${response.status}`);
+  if (data.success) return App.loading.reload();
+  App.busy(button, false);
+  alert(data.error || `Erro ${response.status}`);
 });
 
 // Action menus ([popover][data-menu]) open under the button that toggles them, or above when there's no room.

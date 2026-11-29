@@ -39,18 +39,13 @@
       </select>
     </div>
   </div>
-  <p data-error role="alert" class="text-sm text-red-400" hidden>{% trans "Error loading new data. Please try again." %}</p>
+  <div data-error role="alert" hidden>
+    <p class="text-sm text-red-400">{% trans "Error loading new data. Please try again." %}
+      <button type="button" data-retry class="ml-2 text-blue-300 underline">{% trans "Try again" %}</button></p>
+  </div>
   <div class="relative h-[50vh] min-h-[300px] md:h-[60vh] lg:h-auto lg:min-h-0 lg:flex-1 mt-2 p-3 px-0 w-full">
     <canvas class="w-full"></canvas>
-    {# `hidden` lives on a wrapper: Tailwind's .flex would override it on the overlay itself #}
-    <div data-loading hidden>
-      <div class="absolute inset-0 z-10 flex items-center justify-center bg-zinc-800/90 text-white">
-        <div class="text-center">
-          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-2"></div>
-          {% trans "Loading new data..." %}
-        </div>
-      </div>
-    </div>
+    {% include "reports/components/chart_skeleton.html" %}
   </div>
 </div>
 {{ daily_spending_data|json_script:"daily-spending-data" }}
